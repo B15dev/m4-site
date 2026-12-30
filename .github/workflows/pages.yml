@@ -1,15 +1,19 @@
 name: Deploy site
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -18,10 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Fetch site zip
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1 --pattern "site2*.zip" --clobber -O site.zip
+          curl -fL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/octet-stream" -o site.zip "https://api.github.com/repos/${{ github.repository }}/releases/assets/974494263"
           mkdir -p _site
           unzip -q site.zip -d _site
           ls _site | head
