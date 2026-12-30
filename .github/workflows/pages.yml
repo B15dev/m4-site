@@ -1,18 +1,22 @@
 name: Deploy site
 
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 
 jobs:
   deploy:
@@ -23,7 +27,7 @@ jobs:
     steps:
       - name: Fetch site zip
         run: |
-          curl -fL -o site.zip "https://github.com/user-attachments/files/37030321/site-full.zip"
+          curl -fL -o site.zip "https://github.com/B15dev/m4-site/releases/download/v1/site2.zip"
           mkdir -p _site
           unzip -q site.zip -d _site
           ls _site | head
@@ -33,3 +37,4 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
